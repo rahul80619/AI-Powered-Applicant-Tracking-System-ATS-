@@ -195,7 +195,7 @@ resumatch-ai/
 | Database | MongoDB Atlas | M0 free cluster |
 | Files | Cloudinary | Free 25 GB tier |
 
-See the full [Deployment Guide](./docs/DEPLOYMENT.md) for step-by-step instructions.
+See the full [Deployment Guide](./deployment_guide.md) for step-by-step instructions.
 
 ---
 
