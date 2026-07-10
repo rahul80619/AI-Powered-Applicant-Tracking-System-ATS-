@@ -44,6 +44,6 @@ Built an enterprise-grade ATS with AI-powered resume scoring, three-role dashboa
 
 ## Links
 
-- 🔗 **Live Demo**: [https://resumatch-ai.vercel.app](#)
-- 📁 **GitHub**: [https://github.com/yourusername/resumatch-ai](#)
+- 🔗 **Live Demo**: [https://resumatch-ai.vercel.app](https://resumatch-ai.vercel.app)
+- 📁 **GitHub**: [https://github.com/rahul80619/AI-Powered-Applicant-Tracking-System-ATS-](https://github.com/rahul80619/AI-Powered-Applicant-Tracking-System-ATS-)
 - 📄 **API Docs**: See `docs/API.md` in the repository

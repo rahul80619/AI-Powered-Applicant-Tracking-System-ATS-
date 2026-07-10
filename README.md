@@ -10,7 +10,7 @@
 
 **An enterprise-grade, full-stack AI-powered Applicant Tracking System with three-role dashboards, real-time analytics charts, and OpenAI-driven resume intelligence.**
 
-[Live Demo](#) · [API Docs](./docs/API.md) · [Deployment Guide](./deployment_guide.md)
+[Live Demo](https://resumatch-ai.vercel.app) · [API Docs](./docs/API.md) · [Deployment Guide](./deployment_guide.md)
 
 </div>
 
@@ -78,8 +78,8 @@ Lucide React      Redis / ioredis   Cloudinary (files)
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/yourusername/resumatch-ai.git
-cd resumatch-ai
+git clone https://github.com/rahul80619/AI-Powered-Applicant-Tracking-System-ATS-.git
+cd AI-Powered-Applicant-Tracking-System-ATS-
 npm install
 npm run install-all
 ```
