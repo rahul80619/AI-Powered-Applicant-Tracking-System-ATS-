@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResuMatch AI — Portfolio</title>
+  <meta name="description" content="ResuMatch AI — An enterprise-grade AI-powered Applicant Tracking System built with Next.js, Express, MongoDB, and OpenAI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #08090d;
+      --bg2: #0e1018;
+      --surface: rgba(255,255,255,0.035);
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(99,102,241,0.5);
+      --text: #f0f0f8;
+      --muted: #8888aa;
+      --dim: #555577;
+      --indigo: #6366f1;
+      --purple: #8b5cf6;
+      --emerald: #10b981;
+      --cyan: #06b6d4;
+      --rose: #f43f5e;
+      --amber: #f59e0b;
+      --grad: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ─────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 120px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(99,102,241,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(139,92,246,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse 50% 30% at 20% 90%, rgba(6,182,212,0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(99,102,241,0.12);
+      border: 1px solid rgba(99,102,241,0.3);
+      color: #a5b4fc;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      margin-bottom: 32px;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--indigo);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 88px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      margin-bottom: 8px;
+    }
+
+    .gradient-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2.5vw, 22px);
+      color: var(--muted);
+      max-width: 640px;
+      margin: 20px auto 48px;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 80px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--grad);
+      color: white;
+      box-shadow: 0 0 32px rgba(99,102,241,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(99,102,241,0.5); }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+    /* ── STATS ROW ─────────────────────────────────────── */
+    .stats-row {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat { text-align: center; }
+    .stat-value {
+      font-size: 36px;
+      font-weight: 800;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* ── SECTION ──────────────────────────────────────── */
+    section { padding: 100px 24px; max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 64px;
+    }
+
+    /* ── FEATURE GRID ─────────────────────────────────── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(99,102,241,0.05) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      font-size: 32px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ── ROLES ────────────────────────────────────────── */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) { .roles-grid { grid-template-columns: 1fr; } }
+
+    .role-card {
+      border-radius: 20px;
+      padding: 36px 28px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .role-card.candidate { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.04) 100%); }
+    .role-card.recruiter { background: linear-gradient(135deg, rgba(16,185,129,0.08) 0%, rgba(6,182,212,0.04) 100%); }
+    .role-card.admin { background: linear-gradient(135deg, rgba(245,158,11,0.08) 0%, rgba(244,63,94,0.04) 100%); }
+
+    .role-emoji { font-size: 40px; margin-bottom: 16px; display: block; }
+    .role-title { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .role-subtitle { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+
+    .role-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .role-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #ccc;
+    }
+    .role-features li::before {
+      content: '✓';
+      font-size: 12px;
+      font-weight: 700;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .candidate .role-features li::before { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+    .recruiter .role-features li::before { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .admin .role-features li::before { background: rgba(245,158,11,0.2); color: #fcd34d; }
+
+    /* ── TECH STACK ───────────────────────────────────── */
+    .tech-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tech-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .tech-chip:hover { border-color: rgba(99,102,241,0.5); background: rgba(99,102,241,0.08); transform: translateY(-2px); }
+    .tech-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* ── CHARTS PREVIEW ───────────────────────────────── */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 768px) { .charts-grid { grid-template-columns: 1fr 1fr; } }
+
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .chart-card:hover { border-color: rgba(99,102,241,0.4); transform: translateY(-3px); }
+    .chart-card .chart-icon { font-size: 28px; margin-bottom: 12px; }
+    .chart-card .chart-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .chart-card .chart-type { font-size: 11px; color: var(--dim); }
+
+    /* ── DEPLOYMENT ───────────────────────────────────── */
+    .deploy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 640px) { .deploy-grid { grid-template-columns: 1fr; } }
+
+    .deploy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      transition: all 0.3s;
+    }
+    .deploy-card:hover { border-color: rgba(99,102,241,0.4); transform: translateY(-2px); }
+
+    .deploy-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .deploy-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .deploy-card p { font-size: 13px; color: var(--muted); }
+    .deploy-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    /* ── CODE BLOCK ───────────────────────────────────── */
+    .code-block {
+      background: rgba(0,0,0,0.4);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      line-height: 2;
+      overflow-x: auto;
+    }
+
+    .code-block .comment { color: #555577; }
+    .code-block .cmd { color: #6ee7b7; }
+    .code-block .param { color: #a5b4fc; }
+
+    /* ── DIVIDER ──────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0 24px;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 60px 24px;
+      color: var(--dim);
+      font-size: 14px;
+    }
+    footer a { color: var(--indigo); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── ANIMATIONS ──────────────────────────────────── */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .float { animation: float 6s ease-in-out infinite; }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ───────────────────────────────────────────────── -->
+  <div class="hero">
+    <div class="badge">
+      <div class="badge-dot"></div>
+      Full-Stack Project · AI-Powered · Open Source
+    </div>
+
+    <h1>
+      <span class="gradient-text">ResuMatch</span><br>AI
+    </h1>
+    <p class="hero-sub">
+      Enterprise-grade Applicant Tracking System with OpenAI resume intelligence, 
+      three-role dashboards, real-time analytics charts, and production deployment.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#" class="btn btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Live Demo
+      </a>
+      <a href="https://github.com" class="btn btn-outline">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="./docs/API.md" class="btn btn-outline">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        API Docs
+      </a>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat"><div class="stat-value">35+</div><div class="stat-label">REST API Endpoints</div></div>
+      <div class="stat"><div class="stat-value">3</div><div class="stat-label">User Roles</div></div>
+      <div class="stat"><div class="stat-value">6</div><div class="stat-label">Analytics Charts</div></div>
+      <div class="stat"><div class="stat-value">5K+</div><div class="stat-label">Lines of Code</div></div>
+      <div class="stat"><div class="stat-value">4</div><div class="stat-label">Service Fallbacks</div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── FEATURES ───────────────────────────────────────────── -->
+  <section>
+    <div class="section-label">✦ Core Features</div>
+    <h2>Built for real hiring pipelines</h2>
+    <p class="section-desc">Every feature serves a specific workflow — from a candidate's first application to the admin's revenue dashboard.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🤖</span>
+        <h3>AI Resume Intelligence</h3>
+        <p>GPT-4o-mini scores each resume 0–100 against the job description, extracts structured data from PDF/TXT files, generates hire/reject recommendations and skill gap reports. Falls back to a local NLP matcher requiring no API key.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📊</span>
+        <h3>6-Chart Analytics Dashboard</h3>
+        <p>Pure SVG charts — no Chart.js or Recharts. Bar, area/line, horizontal bars, ranked leaderboard, and a donut chart. All computed server-side from live MongoDB data in real time.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔒</span>
+        <h3>JWT + RBAC Security</h3>
+        <p>Role-based access control across Candidate, Recruiter, and Admin roles. JWT with refresh tokens, bcrypt password hashing, email verification, and fine-grained middleware role guards.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📁</span>
+        <h3>Cloudinary File Storage</h3>
+        <p>Resume PDFs streamed directly to Cloudinary on upload. Automatic local disk fallback when Cloudinary credentials are absent — enabling zero-config development without cloud setup.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📅</span>
+        <h3>Interview Scheduling</h3>
+        <p>Recruiters schedule Technical, Behavioral, System Design, and HR interviews with meeting links. Candidates see all upcoming sessions. Status transitions: Scheduled → Completed / Cancelled.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">⚡</span>
+        <h3>Zero-Config Dev Experience</h3>
+        <p>MongoDB → local JSON · Redis → in-memory TTL Map · Cloudinary → local uploads · OpenAI → regex heuristic. The entire system runs out-of-the-box with no external accounts required.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── ROLES ──────────────────────────────────────────────── -->
+  <section>
+    <div class="section-label">✦ User Roles</div>
+    <h2>Three portals, one platform</h2>
+    <p class="section-desc">Each role has a purpose-built dashboard with dedicated sidebar navigation and tab panels.</p>
+
+    <div class="roles-grid">
+      <div class="role-card candidate">
+        <span class="role-emoji">🎓</span>
+        <div class="role-title">Candidate</div>
+        <div class="role-subtitle">Job seekers & applicants</div>
+        <ul class="role-features">
+          <li>Browse & apply to open jobs</li>
+          <li>AI match score on every application</li>
+          <li>Track pipeline status in real time</li>
+          <li>AI-powered resume builder</li>
+          <li>Interview schedule view</li>
+          <li>Notification feed with unread count</li>
+        </ul>
+      </div>
+      <div class="role-card recruiter">
+        <span class="role-emoji">💼</span>
+        <div class="role-title">Recruiter (HR)</div>
+        <div class="role-subtitle">Hiring teams & managers</div>
+        <ul class="role-features">
+          <li>Post & manage job listings</li>
+          <li>Review AI-scored applications</li>
+          <li>Move candidates through pipeline</li>
+          <li>Schedule interviews with links</li>
+          <li>Full analytics chart dashboard</li>
+          <li>Candidate directory & activity feed</li>
+        </ul>
+      </div>
+      <div class="role-card admin">
+        <span class="role-emoji">🛡️</span>
+        <div class="role-title">Admin</div>
+        <div class="role-subtitle">Platform operators</div>
+        <ul class="role-features">
+          <li>Manage all users & roles</li>
+          <li>System-wide job oversight</li>
+          <li>Revenue & subscription dashboard</li>
+          <li>Full audit activity logs</li>
+          <li>Department performance reports</li>
+          <li>Platform-wide analytics</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── CHARTS ─────────────────────────────────────────────── -->
+  <section>
+    <div class="section-label">✦ Analytics</div>
+    <h2>6 charts, zero dependencies</h2>
+    <p class="section-desc">All charts rendered with pure SVG — no Recharts, no Chart.js. Computed server-side from live database records.</p>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-icon">📊</div>
+        <div class="chart-name">Applications per Month</div>
+        <div class="chart-type">Vertical Bar Chart</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-icon">📈</div>
+        <div class="chart-name">Hiring Rate</div>
+        <div class="chart-type">Area + Line Chart</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-icon">🧠</div>
+        <div class="chart-name">Top Skills</div>
+        <div class="chart-type">Horizontal Bar Chart</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-icon">🏢</div>
+        <div class="chart-name">Top Companies</div>
+        <div class="chart-type">Horizontal Bar Chart</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-icon">💼</div>
+        <div class="chart-name">Most Applied Jobs</div>
+        <div class="chart-type">Ranked Leaderboard</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-icon">🎯</div>
+        <div class="chart-name">Interview Ratio</div>
+        <div class="chart-type">SVG Donut + Legend</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── TECH STACK ─────────────────────────────────────────── -->
+  <section>
+    <div class="section-label">✦ Tech Stack</div>
+    <h2>Modern, production-grade tooling</h2>
+    <p class="section-desc">TypeScript end-to-end, from database schemas to React components.</p>
+
+    <div class="tech-grid">
+      <div class="tech-chip"><div class="tech-dot" style="background:#000"></div>Next.js 16</div>
+      <div class="tech-chip"><div class="tech-dot" style="background:#3178c6"></div>TypeScript 5</div>
+      <div class="tech-chip"><div class="tech-dot" style="background:#68a063"></div>Express.js 4</div>
+      <div class="tech-chip"><div class="tech-dot" style="background:#47a248"></div>MongoDB Atlas</div>
+      <div class="tech-chip"><div class="tech-dot" style="background:#dc382d"></div>Redis / ioredis</div>
+      <div class="tech-chip"><div class="tech-dot" style="background:#412991"></div>OpenAI GPT-4o-mini</div>
+      <div class="tech-chip"><div class="tech-dot" style="background:#f46a35"></div>Cloudinary</div>
+      <div class="tech-chip"><div class="tech-dot" style="background:#fbba00"></div>Multer + pdf-parse</div>
+      <div class="tech-chip"><div class="tech-dot" style="background:#000"></div>JWT + bcryptjs</div>
+      <div class="tech-chip"><div class="tech-dot" style="background:#000"></div>Vercel</div>
+      <div class="tech-chip"><div class="tech-dot" style="background:#46e3b7"></div>Render</div>
+      <div class="tech-chip"><div class="tech-dot" style="background:#2496ed"></div>Docker</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── DEPLOYMENT ─────────────────────────────────────────── -->
+  <section>
+    <div class="section-label">✦ Deployment</div>
+    <h2>Production-ready infrastructure</h2>
+    <p class="section-desc">Deployed on four managed cloud services with Infrastructure-as-Code and zero manual configuration.</p>
+
+    <div class="deploy-grid">
+      <div class="deploy-card">
+        <div class="deploy-icon" style="background:rgba(0,0,0,0.4);">▲</div>
+        <div>
+          <h4>Vercel</h4>
+          <p>Next.js frontend with automatic CI/CD on every push. Security headers via <code>vercel.json</code>.</p>
+          <span class="deploy-tag" style="background:rgba(255,255,255,0.06);color:#aaa">Frontend</span>
+        </div>
+      </div>
+      <div class="deploy-card">
+        <div class="deploy-icon" style="background:rgba(70,227,183,0.1);">⬡</div>
+        <div>
+          <h4>Render</h4>
+          <p>Express backend via <code>render.yaml</code> Blueprint — one-click deploy with all env vars declared.</p>
+          <span class="deploy-tag" style="background:rgba(70,227,183,0.1);color:#46e3b7">Backend</span>
+        </div>
+      </div>
+      <div class="deploy-card">
+        <div class="deploy-icon" style="background:rgba(71,162,72,0.1);">🍃</div>
+        <div>
+          <h4>MongoDB Atlas</h4>
+          <p>M0 free cluster with Mongoose ODM. Automatic JSON filesystem fallback for local dev.</p>
+          <span class="deploy-tag" style="background:rgba(71,162,72,0.1);color:#6ee7b7">Database</span>
+        </div>
+      </div>
+      <div class="deploy-card">
+        <div class="deploy-icon" style="background:rgba(244,106,53,0.1);">☁️</div>
+        <div>
+          <h4>Cloudinary</h4>
+          <p>Resume PDF uploads via streaming API. 25 GB free storage. Falls back to local disk in dev.</p>
+          <span class="deploy-tag" style="background:rgba(244,106,53,0.1);color:#f97316">Storage</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px">
+      <div class="code-block">
+        <span class="comment"># Clone and run in 3 commands</span><br>
+        <span class="cmd">git clone</span> <span class="param">https://github.com/yourusername/resumatch-ai</span><br>
+        <span class="cmd">npm install</span> && <span class="cmd">npm run install-all</span><br>
+        <span class="cmd">npm run dev</span> <span class="comment"># Frontend :3000 · Backend :5001</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer>
+    <p style="font-size:28px; margin-bottom:16px;">🚀</p>
+    <p style="font-size:20px; font-weight:700; color:var(--text); margin-bottom:8px;">ResuMatch AI</p>
+    <p style="margin-bottom:24px;">Built with Next.js · Express · MongoDB · OpenAI</p>
+    <div style="display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-bottom:32px;">
+      <a href="#">Live Demo</a>
+      <a href="https://github.com">GitHub Repository</a>
+      <a href="./docs/API.md">API Documentation</a>
+      <a href="./docs/RESUME.md">Resume Description</a>
+    </div>
+    <p>MIT License © 2024</p>
+  </footer>
+
+  <script>
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.feature-card, .role-card, .chart-card, .deploy-card, .tech-chip').forEach(el => {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# render.yaml — Render Infrastructure-as-Code
+# Place this file in the repo root. Render will detect it automatically.
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: ats-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    plan: free          # upgrade to starter/standard for production SLAs
+    healthCheckPath: /api/health
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+      - key: PORT
+        value: 10000     # Render always uses 10000 internally; maps to 443 externally
+
+      - key: JWT_SECRET
+        generateValue: true   # Render auto-generates a secure random value
+
+      - key: MONGO_URI
+        sync: false           # Set manually in the Render dashboard (paste Atlas URI)
+
+      - key: REDIS_URL
+        sync: false           # Set manually — use Render Redis add-on URL or Upstash
+
+      - key: ALLOWED_ORIGINS
+        sync: false           # Set to your Vercel URL e.g. https://ats-app.vercel.app
+
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+
+      - key: CLOUDINARY_API_KEY
+        sync: false
+
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+
+      - key: OPENAI_API_KEY
+        sync: false
+
+      - key: USE_MOCK_SERVICES
+        value: false

@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: ats-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  redis:
+    image: redis:alpine
+    container_name: ats-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  server:
+    build: ./backend
+    container_name: ats-server
+    ports:
+      - "5001:5001"
+    environment:
+      - PORT=5001
+      - MONGO_URI=mongodb://mongodb:27017/ats_db
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=super_secret_ats_jwt_key_123456
+      - USE_MOCK_SERVICES=true
+      # Provide keys here if running in production:
+      # - OPENAI_API_KEY=your_key
+      # - AWS_ACCESS_KEY_ID=your_key
+      # - AWS_SECRET_ACCESS_KEY=your_secret
+      # - AWS_S3_BUCKET=your_bucket
+    depends_on:
+      - mongodb
+      - redis
+    volumes:
+      - server_uploads:/app/uploads
+      - server_data:/app/data
+
+  client:
+    build: ./frontend
+    container_name: ats-client
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NEXT_PUBLIC_API_URL=http://localhost:5001
+    depends_on:
+      - server
+
+volumes:
+  mongodb_data:
+  redis_data:
+  server_uploads:
+  server_data:

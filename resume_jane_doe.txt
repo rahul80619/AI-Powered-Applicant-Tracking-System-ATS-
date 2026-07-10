@@ -1,0 +1,20 @@
+Jane Doe
+Email: candidate_test@ats.com
+Phone: +1 (555) 019-2834
+Education: BS in Computer Science from Stanford University
+
+Summary:
+AI Engineer with 3+ years of experience designing, deploying, and scaling deep learning models and RAG pipelines.
+
+Skills:
+Python, PyTorch, TensorFlow, Transformers, LLMs, RAG, Vector Databases, Git, Docker, JavaScript, SQL
+
+Experience:
+Senior AI Developer at AI Labs (2023 - Present)
+- Designed and optimized RAG pipeline using Pinecone and LangChain, improving answer accuracy by 32%.
+- Fine-tuned transformer models for domain-specific NLP tasks.
+- Collaborated with product teams to integrate AI capabilities into production APIs.
+
+Software Engineer at TechCorp (2021 - 2023)
+- Developed backend microservices in Python and Node.js.
+- Implemented CI/CD pipelines using GitHub Actions and Docker.
